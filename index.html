@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Order fresh and delicious meals from FreshBite Cloud Kitchen. Fast delivery, easy online ordering, and a wide variety of dishes to satisfy every craving!">
+  <meta property="og:type" content="website">
+  <title>Restaurant website - Cloud kitchen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script>
+  <link href="https://unpkg.com/aos@next/dist/aos.css" rel="stylesheet" />
+</head>
+
+<body>
+  <div id="toast">
+    <span id="toast-message"></span>
+    <div class="progress-bar"></div>
+  </div>
+  <div id="cart">
+    <div id="head">
+      <button id="close" onclick="cl()"><i class="fas fa-chevron-left"></i></button>
+      <h2>Account</h2>
+    </div>
+    <hr>
+    <div id="text-div">
+      <h1 id="user-name">
+
+      </h1>
+    </div>
+    <div id="items">
+      <h1 class="header">Orders</h1>
+      <div id="orderstbody" style="overflow-x: auto;">
+        <div id="empty-orders">
+          <i class="fas fa-box-open empty-icon"></i>
+          <p>No orders yet...</p>
+      </div>
+       </div>
+      <h1 class="header">Cart</h1>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Price</th>
+              <th>Remove</th>
+            </tr>
+          </thead>
+          <tbody id="cart-body">
+          </tbody>
+        </table>
+      </div>
+      <div id="box">
+        <p id="total">Final Price: ₹0</p>
+      </div>
+
+    </div>
+    <h1 class="header">Checkout</h1>
+    <div id="details">
+      <input type="text" id="name" name="name" placeholder="Name"><br><br>
+
+      <textarea id="address" name="address" rows="3" placeholder="Address"></textarea><br><br>
+
+      <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" placeholder="Phone number"><br><br>
+      <button id="pay">Proceed to pay</button>
+    </div>
+  </div>
+  <div id="popup-div">
+    <div class="popup" id="popup-signin">
+      <span class="au-icon">Login</span>
+      <div class="input-group">
+        <i class="fas fa-envelope"></i>
+        <input type="email" id="email" placeholder="Email">
+      </div>
+      <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="password" placeholder="Password">
+        <button class="fa-solid fa-eye show-pass" onclick="togglePass('password',event)"></button>
+      </div>
+      <button type="button" id="signin">Sign in</button>
+      <p style="text-align: center;">Don't have an account? <a href="index.html#" id="switch-to-signup">Sign up</a></p>
+    </div>
+
+    <div class="popup" id="popup-signup" style="display: none;">
+      <span class="au-icon">Sign up</span>
+      <div class="input-group">
+        <i class="fas fa-envelope"></i>
+        <input type="email" id="email1" placeholder="Email">
+      </div>
+      <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="password1" placeholder="Password">
+        <button class="fa-solid fa-eye show-pass" onclick="togglePass('password1',event)"></button>
+      </div>
+      <button type="button" id="signup">Sign up</button>
+      <p style="text-align: center;">Already have an account? <br><a href="index.html#" id="switch-to-signin">Sign in</a></p>
+    </div>
+  </div>
+  <div id="loading-div">
+    <div id="loader-div">
+      <div id="loader">
+
+      </div>
+      <h1 id="loader-text"></h1>
+    </div>
+  </div>
+  <div id="main">
+    <header>
+      <nav id="nav">
+        <h1 id="header">Penguin Eats</h1>
+        <ol class="list">
+          <li class="list-item"><a href="index.html#home">Home</a></li>
+          <li class="list-item"><a href="index.html#menu">Menu</a></li>
+          <li class="list-item"><a href="index.html#contact">Contact</a></li>
+          <li class="list-item"><a href="index.html#map">Location</a></li>
+          <li class="list-item"><a href="index.html#footer">Links</a></li>
+        </ol>
+        <button onclick="op()"><i class="fas fa-user"></i></button>
+        <div class="hamburger" onclick="toggle()">
+          <div class="line"></div>
+          <div class="line"></div>
+          <div class="line"></div>
+        </div>
+      </nav>
+    </header>
+    <section id="home">
+      <div id="inner-div">
+        <h2 data-aos="zoom-in">Welcome to <span class="mark">penguin</span> eats</h2>
+        <p data-aos="fade-right">Fresh. Tasty. Memorable.</p>
+        <button data-aos="flip-left">Explore Menu</button>
+      </div>
+    </section>
+    <h1 class="header">Menu</h1>
+    <section id="menu" data-aos="fade-up">
+
+    </section>
+    <section id="contact" data-aos="fade-down">
+      <h1 class="header">Contact us</h1>
+      <form>
+        <input type="text" placeholder="Your Name" required />
+        <input type="email" placeholder="Your Email" required />
+        <textarea placeholder="Your Message" rows="5"></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+    <div id="map" data-aos="fade-down">
+
+    </div>
+    <footer id="footer">
+      <div class="footer-links">
+        <div class="footer-column">
+          <h4>About</h4>
+          <ul>
+            <li><a href="index.html#">Our Story</a></li>
+            <li><a href="index.html#">Meet the Chef</a></li>
+            <li><a href="index.html#">Sustainability</a></li>
+            <li><a href="index.html#">Careers</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Menu</h4>
+          <ul>
+            <li><a href="index.html#">Lunch</a></li>
+            <li><a href="index.html#">Dinner</a></li>
+            <li><a href="index.html#">Drinks</a></li>
+            <li><a href="index.html#">Kids Menu</a></li>
+            <li><a href="index.html#">Seasonal Specials</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Visit Us</h4>
+          <ul>
+            <li><a href="index.html#">Find a Location</a></li>
+            <li><a href="index.html#">Book a Table</a></li>
+            <li><a href="index.html#">Private Dining</a></li>
+            <li><a href="index.html#">Events & Catering</a></li>
+            <li><a href="index.html#">Opening Hours</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="index.html#">Delivery</a></li>
+            <li><a href="index.html#">Takeaway</a></li>
+            <li><a href="index.html#">Gift Cards</a></li>
+            <li><a href="index.html#">Loyalty Program</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="index.html#">FAQs</a></li>
+            <li><a href="index.html#">Customer Service</a></li>
+            <li><a href="index.html#">Feedback</a></li>
+            <li><a href="index.html#">Report an Issue</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr>
+      <div class="copyright">&copy; 2025 all rights reserved</div>
+    </footer>
+  </div>
+  <script src="js/firebase.js"></script>
+  <script src="js/authentication.js" type="module"></script>
+  <script src="js/items.js" type="module"></script>
+  <script src="js/order.js" type="module"></script>
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/map.js"></script>
+</body>
+
+</html>
